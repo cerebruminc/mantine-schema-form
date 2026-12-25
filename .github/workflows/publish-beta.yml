@@ -1,0 +1,91 @@
+# npm checks the calling workflow filename. Keep both publish paths in publish-beta.yml.
+name: Release and publish
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the current master version to npm latest
+        type: boolean
+        default: false
+
+jobs:
+  beta:
+    runs-on: ubuntu-latest
+    if: vars.NPM_PUBLISH_ENABLED == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          registry-url: https://registry.npmjs.org/
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: |
+          version="$(node -p 'require("./package.json").version')-beta.dangerous.$(git rev-parse --short HEAD)"
+          npm --no-git-tag-version version "$version"
+          echo "BETA_PACKAGE_VERSION=$version" >> "$GITHUB_ENV"
+      - run: npm publish --tag beta
+      - run: echo "Published $BETA_PACKAGE_VERSION under the beta tag" >> "$GITHUB_STEP_SUMMARY"
+
+  release-please:
+    if: github.ref == 'refs/heads/master' && !inputs.publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          release-type: node
+          token: ${{ secrets.GHA_NODEJS_TOKEN }}
+
+  publish:
+    needs: release-please
+    # A manual republish deliberately skips release-please.
+    if: >-
+      vars.NPM_PUBLISH_ENABLED == 'true' &&
+      github.ref == 'refs/heads/master' &&
+      ((success() && needs.release-please.outputs.release_created == 'true') ||
+       (!cancelled() && inputs.publish))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.publish && github.sha || needs.release-please.outputs.sha }}
+      - uses: actions/setup-node@v6
+        with:
+          registry-url: https://registry.npmjs.org/
+          node-version: 24
+          package-manager-cache: false
+      - name: Check whether this version was published locally
+        id: registry
+        run: |
+          name=$(node -p 'require("./package.json").name')
+          version=$(node -p 'require("./package.json").version')
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            "https://registry.npmjs.org/$name/$version")
+          case "$status" in
+            200) echo "$name@$version is already published" >> "$GITHUB_STEP_SUMMARY" ;;
+            404) echo "unpublished=true" >> "$GITHUB_OUTPUT" ;;
+            *)   echo "npm registry returned $status" >&2; exit 1 ;;
+          esac
+      - if: steps.registry.outputs.unpublished == 'true'
+        run: |
+          npm ci --ignore-scripts
+          npm publish --access public --tag latest
