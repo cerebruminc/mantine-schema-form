@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 136 112" role="img" aria-labelledby="title">
+  <title id="title">Mantine Schema Form</title>
+  <g transform="translate(64 56) skewX(-10) translate(-64 -56)">
+    <path id="brace" fill="#355af6" d="M51 6H38C24 6 18 15 18 28V37C18 44 15 48 6 48H2V64H6C15 64 18 68 18 75V84C18 97 24 106 38 106H51V90H41C36 90 35 87 35 82V73C35 65 31 59 25 56C31 53 35 47 35 39V30C35 25 36 22 41 22H51Z"/>
+    <use href="#brace" transform="rotate(180 64 56)"/>
+    <path fill="#ff5c32" d="M38 56L49 45L61 57L87 31V52L61 78Z"/>
+  </g>
+</svg>

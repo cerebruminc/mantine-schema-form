@@ -1,0 +1,86 @@
+{
+  "name": "@cerebruminc/mantine-schema-form",
+  "version": "0.1.1",
+  "description": "Accessible JSON Schema forms for React and Mantine, powered by RJSF",
+  "author": "Cerebrum <hello@cerebrum.com> (https://cerebrum.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cerebruminc/mantine-schema-form.git"
+  },
+  "homepage": "https://github.com/cerebruminc/mantine-schema-form#readme",
+  "bugs": {
+    "url": "https://github.com/cerebruminc/mantine-schema-form/issues"
+  },
+  "keywords": [
+    "react",
+    "mantine",
+    "json-schema",
+    "rjsf",
+    "forms",
+    "accessibility"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --emitDeclarationOnly && esbuild src/index.tsx --bundle --packages=external --format=esm --outfile=dist/index.mjs && esbuild src/index.tsx --bundle --packages=external --format=cjs --platform=node --outfile=dist/index.js",
+    "prepack": "npm run build",
+    "test": "npm run demo && npm run fixture && playwright test",
+    "test:types": "tsc --noEmit -p test/tsconfig.json",
+    "fixture": "esbuild test/fixture.tsx --bundle --outfile=.fixture/app.js",
+    "demo": "npm run build && esbuild example/contacts.tsx --bundle --outfile=.fixture/contacts.js && node -p \"require('node:url').pathToFileURL('example/index.html').href\"",
+    "lint": "prettier --check src example test",
+    "lint:fix": "prettier --write src example test"
+  },
+  "peerDependencies": {
+    "@mantine/core": "~8.3.16 || ~9.9.2",
+    "@mantine/dates": "~8.3.16 || ~9.9.2",
+    "@mantine/hooks": "~8.3.16 || ~9.9.2",
+    "@rjsf/core": "~6.3.1 || ~6.5.3",
+    "@rjsf/mantine": "~6.3.1 || ~6.5.3",
+    "@rjsf/utils": "~6.3.1 || ~6.5.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "dependencies": {
+    "react-imask": "^7.6.1"
+  },
+  "devDependencies": {
+    "@mantine/core": "9.9.2",
+    "@mantine/dates": "9.9.2",
+    "@mantine/hooks": "9.9.2",
+    "@playwright/test": "1.66.1",
+    "@rjsf/core": "6.5.3",
+    "@rjsf/mantine": "6.5.3",
+    "@rjsf/utils": "6.5.3",
+    "@rjsf/validator-ajv8": "6.5.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "ajv-errors": "3.0.0",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "typescript": "5.9.3"
+  },
+  "prettier": {
+    "printWidth": 110,
+    "singleQuote": true
+  }
+}

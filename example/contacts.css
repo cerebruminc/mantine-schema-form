@@ -1,0 +1,167 @@
+body {
+  background: #f1f3f9;
+  color: #172036;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  padding: 28px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  max-width: 920px;
+  margin: auto;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 5px 20px #0b15460d,
+    0 1px 2px #0b154621;
+}
+
+section,
+aside {
+  min-width: 0;
+  padding: 30px 32px;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 0 0 22px;
+  letter-spacing: -0.035em;
+}
+
+h1 svg {
+  color: #284ae3;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+form {
+  width: 100%;
+  flex: 1;
+  min-height: 145px;
+}
+
+.mantine-InputWrapper-label {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.mantine-InputWrapper-description {
+  font-size: 14px;
+  color: #485776;
+  margin-bottom: 10px;
+}
+
+.mantine-InputWrapper-error {
+  color: #b62015;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.mantine-TagsInput-input {
+  border-radius: 8px;
+  min-height: 46px;
+  padding: 9px;
+}
+
+.mantine-TagsInput-input:focus-within {
+  box-shadow: 0 0 0 3px #355af629;
+}
+
+.mantine-TagsInput-input[data-error] {
+  border-color: #d6392e;
+  box-shadow: 0 0 0 3px #ff5c321a;
+}
+
+.mantine-Pill-root {
+  background-color: #edf1ff;
+  color: #193582;
+  font-size: 14px;
+}
+
+.key {
+  color: #a8beff;
+}
+.value {
+  color: #ffdaac;
+}
+
+aside {
+  color: #eff2ff;
+  background: #152042;
+  font:
+    16px / 1.65 'IBM Plex Mono',
+    monospace;
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #ffffff30;
+  font-weight: 500;
+}
+
+.event::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[data-event='onError'] {
+  color: #ff997d;
+}
+[data-event='onSubmit'] {
+  color: #7ce1c1;
+}
+
+pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 12px;
+  }
+  main {
+    grid-template-columns: 1fr;
+  }
+  section,
+  aside {
+    padding: 22px;
+  }
+  aside {
+    font-size: 14px;
+  }
+}
+
+.mantine-TagsInput-inputField {
+  min-width: 4ch;
+}
+
+.mantine-TagsInput-input[data-error]:focus-within {
+  outline: 2px solid #284ae3;
+  outline-offset: 2px;
+}
+
+.mantine-TagsInput-inputField,
+.mantine-Pill-root {
+  font-family: inherit;
+}
